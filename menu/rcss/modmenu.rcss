@@ -1,0 +1,31 @@
+/* Mods can override this file */
+
+@spritesheet {
+    src: "/menu/assets/background1.png";
+    menu_bg_main: 0px 0px 1920px 1080px;
+}
+@spritesheet {
+    src: "/menu/assets/background2.png";
+    menu_bg_main2: 0px 0px 1920px 1080px;
+}
+@spritesheet {
+    src: "/menu/assets/background3.png";
+    menu_bg_main3: 0px 0px 1920px 1080px;
+}
+
+@keyframes menu_bg_anim {
+    0% {
+        decorator: image(menu_bg_main scale-none);
+    }
+    33% {
+        decorator: image(menu_bg_main2 scale-none);
+    }
+    66% {
+        decorator: image(menu_bg_main3 scale-none);
+    }
+}
+
+background {
+    decorator: image(menu_bg_main scale-none);
+    animation: 0.8s linear infinite menu_bg_anim;
+}

@@ -1,0 +1,13 @@
+{
+    "title": "Making a Profit",
+    "version": "1.2-tdpr",
+    "description": {
+        "en": "A professional acquaintance of mine, Argaux, got in touch with an offer of a job in Newbridge. He won't give me any details--maybe he's afraid I'll do it on the sly and he'll lose out on his fee?--but he says it's urgent. And it pays generously. ... I've never been to Newbridge before, but I hear it's a dark, quiet little backwater on the outskirts of the city. The area's under the thumb of Lady di Rupo, a wealthy grandee with a fancy mansion up on the cliffside. I'll need to keep an eye open for her guards while I'm in the neighbourhood: they're not exactly welcoming to thieves.",
+        "fr": "Argaux, l'une de mes relations professionnelles, a pris contact avec moi pour me proposer un boulot à Newbridge. Il ne me donnera aucun détail - peut-être a-t-il peur que je le fasse en douce et il perdrait alors ses honoraires? Mais il a dit que c'était urgent. Et cela paye généreusement. ... Je ne suis jamais allé à Newbridge auparavant, mais j'ai entendu dire que c'était un coin sombre, calme et mortel à la périphérie de la ville. La zone est sous la coupe de Lady di Rupo, une personne influente avec un hôtel particulier sur les hauteurs au bord de la falaise. Je devrais garder à l'oeil ses gardes pendant que je serais dans les parages: ils ne sont pas particulièrement accueillants avec les voleurs.",
+        "de": "Ein Bekannter von mir, Argaux, hat mir ein Angebot für einen Auftrag in Newbridge verschafft. Er wollte mir keine Einzelheiten mitteilen - vielleicht hat er Angst, dass ich es hinter seinem Rücken durchziehe? Aber er sagt, es wäre eilig. Und die Bezahlung wäre es wert. ... Ich war nie in Newbridge, aber ich habe gehört, es sei ein dunkler und stiller kleiner Ort im Randbereich der Stadt. Lady di Rupo, eine reiche Dame mit einem modischen Anwesen oben auf den Klippen, hat de facto das Sagen in dieser Gegend. Ich muss auf ihre Wachen achtgeben, während ich mich dort befinde; die sind nicht gerade begeistert von Dieben.",
+        "it": "Una mia conoscenza professionale, Argaux, mi ha offerto un lavoro a Newbridge. Non mi ha dato alcun dettaglio - forse teme che io lo possa ingannare e che cosi' perda la sua tariffa? - ma dice che e' urgente. E paga generosamente. ... Non son mai stato a Newbridge prima, ma ho sentito che e' un'ombroso e quieto luogo isolato alla periferia della citta'. L'area e' in mano alla Signora di Rupo, una nobile facoltosa che possiede una raffinata magione sulla scogliera. Dovro' stare attento alle sue guardie mentre saro' nel quartiere: non daranno certo il benvenuto ad un ladro."
+    },
+    "author": "vfig",
+    "requirements": [
+    ]
+}

@@ -1,5 +1,5 @@
 ﻿=============================================================================
- Jun 25, 2021
+ Dec 8, 2026
  Making a Profit
 =============================================================================
 
@@ -19,8 +19,8 @@ Faire défiler vers le bas pour le français!
 Author                  : vfig (Andy Durdin)
 Contact Info            : me@andy.durdin.net
 Homepage                : http://backslashn.com
-Version                 : 1.2
-Date of Release         : Jun 25, 2021
+Version                 : 1.2-tdpr
+Date of Release         : 2026-12-08
 
 Description:
 
@@ -223,6 +223,9 @@ Special thanks:
 
     To 'Le Corbeau', for NewDark.
 
+    To FigKnight for gifting me Thief: The Dark Project Remastered so I could
+    make this mission compatible.
+
     To all the fan mission authors who came before me and inspired me to get
     my hands dirty with Dromed.
 
@@ -231,6 +234,12 @@ Special thanks:
 
 =============================================================================
 * Version history *
+
+Dec 26, 2026 (1.2-tdpr):
+
+    Tweaks for compatibility with Thief: The Dark Project Remastered. This
+    release is only for TDPR; you should continue to use version 1.2 with
+    NewDark.
 
 Jun 25, 2021 (1.2):
 
@@ -294,8 +303,8 @@ Interactive.
 Autor                   : vfig (Andy Durdin)
 Kontakt                 : me@andy.durdin.net
 Homepage                : http://backslashn.com
-Version                 : 1.2
-Datum                   : 25. Juni 2021
+Version                 : 1.2-tdpr
+Datum                   : 2026-12-08
 
 Einführung:
 
@@ -524,6 +533,9 @@ Besonderer Dank gebührt:
 
     'Le Corbeau', für NewDark.
 
+    FigKnight for gifting me Thief: The Dark Project Remastered so I could
+    make this mission compatible.
+
     Allen Autoren von Fan-Missionen, die vor mir aktiv waren und mich dazu
     inspirierten, mir selbst mit Dromed die Hände schmutzig zu machen.
 
@@ -532,6 +544,12 @@ Besonderer Dank gebührt:
 
 =============================================================================
 * Version history *
+
+Dec 26, 2026 (1.2-tdpr):
+
+    Tweaks for compatibility with Thief: The Dark Project Remastered. This
+    release is only for TDPR; you should continue to use version 1.2 with
+    NewDark.
 
 Jun 25, 2021 (1.2):
 
@@ -598,8 +616,8 @@ erstellt, und Support leisten sie daher auch nicht dafür.
 Autore                    : vfig (Andy Durdin)
 Informazioni sui contatti : me@andy.durdin.net
 Homepage                  : http://backslashn.com
-Versione                  : 1.2
-Data di Pubblicazione     : 25. Giugno 2021
+Versione                  : 1.2-tdpr
+Data di Pubblicazione     : 2026-12-08
 
 Descrizione:
 
@@ -807,6 +825,9 @@ Ringraziamenti Speciali:
 
     A Le Corbeau, per NewDark.
 
+    To FigKnight for gifting me Thief: The Dark Project Remastered so I could
+    make this mission compatible.
+
     A tutti gli autori di missioni che son venuti prima di me e che mi hanno
     ispirato a sporcarmi le mani con Dromed.
 
@@ -815,6 +836,12 @@ Ringraziamenti Speciali:
 
 =============================================================================
 * Version history *
+
+Dec 26, 2026 (1.2-tdpr):
+
+    Tweaks for compatibility with Thief: The Dark Project Remastered. This
+    release is only for TDPR; you should continue to use version 1.2 with
+    NewDark.
 
 Jun 25, 2021 (1.2):
 
@@ -880,8 +907,8 @@ Eidos Interactive.
 Auteur                  : vfig (Andy Durdin)
 Contact Info            : me@andy.durdin.net
 Homepage                : http://backslashn.com
-Version                 : 1.2
-Date de Sortie          : 25 Juin 2021
+Version                 : 1.2-tdpr
+Date de Sortie          : 2026-12-08
 
 Description:
 
@@ -1086,6 +1113,9 @@ Remerciements spéciaux:
 
     A 'Le Corbeau', pour NewDark.
 
+    To FigKnight for gifting me Thief: The Dark Project Remastered so I could
+    make this mission compatible.
+
     A tous les auteurs de fan missions qui ont oeuvré avant moi et m'ont
     donné l'envie de me salir les mains avec Dromed.
 
@@ -1095,6 +1125,12 @@ Remerciements spéciaux:
 
 =============================================================================
 * Version history *
+
+Dec 26, 2026 (1.2-tdpr):
+
+    Tweaks for compatibility with Thief: The Dark Project Remastered. This
+    release is only for TDPR; you should continue to use version 1.2 with
+    NewDark.
 
 Jun 25, 2021 (1.2):
 
@@ -1361,6 +1397,9 @@ subtitles.txt в NewDark, если хотите получить больше и
 
     'Le Corbeau' за NewDark.
 
+    FigKnight for gifting me Thief: The Dark Project Remastered so I could
+    make this mission compatible.
+
     Всем авторам миссий за то, что вдохновили меня замарать свои руки DromEd.
 
     Всем тафферам на свете, на TTLG и вообще, по чьей вине Thief ещё жив
@@ -1368,6 +1407,12 @@ subtitles.txt в NewDark, если хотите получить больше и
 
 =============================================================================
 * Version history *
+
+Dec 26, 2026 (1.2-tdpr):
+
+    Tweaks for compatibility with Thief: The Dark Project Remastered. This
+    release is only for TDPR; you should continue to use version 1.2 with
+    NewDark.
 
 Jun 25, 2021 (1.2):
 

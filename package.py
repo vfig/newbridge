@@ -1,4 +1,11 @@
-# Package the mission! Run this from cmd.exe: 'python package.py <zipfile>'
+# Package the mission! Run this from cmd.exe: 'python package.py [-kpf] <zipfile>'
+import sys
+ARGV = sys.argv[1:]
+
+def is_kpf_mode():
+    if len(ARGV) < 2:
+        return False
+    return (ARGV[0] == '-kpf')
 
 # These files and directories will be included.
 #
@@ -8,7 +15,7 @@ INCLUDE = [
     'fam',
     'intrface',
     'mesh',
-    'movies',
+    # 'movies', # movies are handled through the RENAME now
     'obj',
     'snd',
     'sq_scripts',
@@ -29,13 +36,45 @@ EXCLUDE = [
     'sq_scripts\\testamb.nut',
     ]
 
-def get_zipfile_name():
-    import sys
-    if len(sys.argv) < 2:
+if is_kpf_mode():
+    INCLUDE += [
+        'menu',
+        'campaigninfo.json',
+        'campaignimage.png',
+        ]
+
+    RENAME = {
+        'movies\\b20.webm': 'movies\\b20.avi',
+        'movies\\cs20.webm': 'movies\\cs20.avi',
+        'movies\\credits.webm': 'movies\\credits.avi',
+        }
+else:
+    RENAME = {
+        'movies\\b20.mp4': 'movies\\b20.avi',
+        'movies\\cs20.mp4': 'movies\\cs20.avi',
+        'movies\\credits.mp4': 'movies\\credits.avi',
+        }
+
+def get_zipfile_arg():
+    if len(ARGV) < 1:
         raise ValueError("Missing zipfile argument!")
-    name = sys.argv[1]
-    if not name.lower().endswith('.zip'):
-        name += '.zip'
+    if len(ARGV) > 2:
+        raise ValueError("Too many arguments!")
+    return ARGV[-1]
+
+def get_zipfile_name():
+    name = get_zipfile_arg()
+    lname = name.lower()
+    if is_kpf_mode():
+        if lname.endswith('.zip'):
+            raise ValueError("zipfile must not have .zip extension when -kpf used!")
+        elif not lname.endswith('.kpf'):
+            name += '.kpf'
+    else:
+        if lname.endswith('.kpf'):
+            raise ValueError("zipfile must not have .kpf extension unless -kpf used!")
+        elif not name.lower().endswith('.zip'):
+            name += '.zip'
     return name
 
 def gather_files():
@@ -55,16 +94,19 @@ def gather_files():
         return files
     included_files = listdir_recursive(*INCLUDE)
     excluded_files = listdir_recursive(*EXCLUDE)
-    return sorted(included_files - excluded_files)
+    rename_files = set(RENAME.keys())
+    return sorted((included_files - excluded_files) | rename_files)
 
 def create_package(files, package_name):
     from os import replace
-    from zipfile import ZipFile, ZIP_DEFLATED
+    from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
+    compression = (ZIP_STORED if is_kpf_mode() else ZIP_DEFLATED)
     TEMP_PACKAGE = '.package.zip'
-    with ZipFile(TEMP_PACKAGE, mode='w', compression=ZIP_DEFLATED) as zf:
+    with ZipFile(TEMP_PACKAGE, mode='w', compression=compression) as zf:
         for f in files:
+            destf = RENAME.get(f, f)
             print("> " + f)
-            zf.write(f)
+            zf.write(f, destf)
     replace(TEMP_PACKAGE, package_name)
     print(package_name + " created.")
 

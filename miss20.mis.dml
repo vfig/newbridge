@@ -1,0 +1,7 @@
+DML1
+
+// BUG! (TDPR): mause plaque, stoned4a book cuts off all but first 5/6 lines?
+//               it _seems_ to be using the metrics of the high res font for
+//               wrapping? not sure.
+// WORKAROUND: use parch2 for art instead, for v1.2-tdpr
++ObjProp 259 "BookArt" = "parch2"

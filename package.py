@@ -26,6 +26,7 @@ INCLUDE = [
     'fm.cfg',
     'newbridge.gam',
     'miss20.mis',
+    'miss20.mis.dml',
     'readme.txt',
     'readme_contest.txt',
     ]

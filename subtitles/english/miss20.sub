@@ -28,9 +28,38 @@ SUB1
 // There is no Scene 1.
 
 // Scene 2: The briefing
+
+// BUG! (TDPR) Including the "movie" subtitles here seems not to load any subsequent subtitles - although moving the SRT
+//                    to the movies/ folder _does_ work (but not in newdark)
+
+// {
+//     TYPE "movie"
+//     SRTSUB "movie/b20" "b20.srt"
+// }
+
+// WORKAROUND: Including the "movie" subtitles here instead of SRTSUB
+
 {
-    TYPE "movie"
-    SRTSUB "movie/b20" "b20.srt"
+    Type "movie"
+    MultiSub "movie/b20"
+    {
+        { TIME 3366 LENGTH 5467 TEXT "Seven time roundsie and seven time downsie" }
+        { TIME 9166 LENGTH 5667 TEXT "Dances and sings we and bless with them hand" }
+        { TIME 15166 LENGTH 5667 TEXT "Tears pridesy builderfools flesh for our banquets" }
+        { TIME 21166 LENGTH 5000 TEXT "And wakers dead prophet from ravenous sleeps" }
+        { TIME 26500 LENGTH 5333 TEXT "-- Anonymous, poem on birch bark" }
+        { TIME 38033 LENGTH 6067 TEXT "A professional acquaintance of mine, Argaux, got in touch with an offer of a job in Newbridge." }
+        { TIME 45000 LENGTH 5166 TEXT "He won't give me the details yet - maybe he's afraid I'll do it on the sly and he'll lose out on his fee?" }
+        { TIME 51166 LENGTH 2567 TEXT "But he says it's urgent. And it pays generously." }
+        { TIME 57333 LENGTH 5667 TEXT "I've never been to Newbridge before, but I hear it's a dark, quiet little backwater on the outskirts of the city." }
+        { TIME 63500 LENGTH 5666 TEXT "The whole area's under the thumb of Lady di Rupo, a wealthy grandee with a fancy mansion up on the cliffside." }
+        { TIME 69766 LENGTH 6534 TEXT "I'll need to keep an eye out for her guards while I'm in the neighbourhood: they're not exactly welcoming to thieves." }
+        { TIME 81533 LENGTH 7500 TEXT "Reportedly the Hammers have recently started trying to wrestle control of the district for themselves, and this has been causing trouble." }
+        { TIME 89666 LENGTH 5167 TEXT "People tell me di Rupo has no love for the Order of the Hammer - but then neither do I." }
+        { TIME 95333 LENGTH 4000 TEXT "Although I do like all the gold they use to decorate their temples." }
+        { TIME 101800 LENGTH 5500 TEXT "Whatever else this job entails, visiting Newbridge will be an interesting change of scene." }
+        { TIME 107866 LENGTH 3967 TEXT "I'll go along and meet Argaux by the fountain, and hear what he has to say." }
+    }
 }
 
 // Scene 3: The hand-off
@@ -235,44 +264,47 @@ SUB1
     SUB    "Sg3c2004" { TEXT "Hammer's got it good. Just smash 'em flat with those things." }
 }
 
+// BUG! (TDPR) SUB ... {} or SUB ... { TEXT "" } causes a crash.
+// WORKAROUND: explicit { TEXT " " }
+
 // Significant sound effects
 {
     // Mausoleum creaking
     TYPE "fx"
     DESCR "(loud creaking)"
-    SUB "squeaks1" {}
+    SUB "squeaks1" { TEXT " " }
 }
 {
     // Mausoleum wind
     TYPE "fx"
     DESCR "(wind blowing)"
-    SUB "wind1" {}
-    SUB "wind3" {}
-    SUB "wind4" {}
+    SUB "wind1" { TEXT " " }
+    SUB "wind3" { TEXT " " }
+    SUB "wind4" { TEXT " " }
 }
 {
     // Mausoleum water dripping
     TYPE "fx"
     DESCR "(water dripping)"
-    SUB "drip1" {}
-    SUB "drip2" {}
-    SUB "drip3" {}
+    SUB "drip1" { TEXT " " }
+    SUB "drip2" { TEXT " " }
+    SUB "drip3" { TEXT " " }
 }
 {
     // Mausoleum sigh
     TYPE "fx"
     DESCR "(long sigh)"
-    SUB "whgasp" {}
+    SUB "whgasp" { TEXT " " }
 }
 {
     // Catacombs sigh
     TYPE "fx"
     DESCR "(sighing)"
-    SUB "vbreath" {}
+    SUB "vbreath" { TEXT " " }
 }
 {
     // Manor burrick
     TYPE "fx"
     DESCR "(burrick death cry)"
-    SUB "bk1die_2" {}
+    SUB "bk1die_2" { TEXT " " }
 }

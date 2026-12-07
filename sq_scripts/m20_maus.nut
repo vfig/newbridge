@@ -458,8 +458,23 @@ class CatacombsAmbienceHack extends SqRootScript
 
 class BloodyInstructions extends SqRootScript
 {
+    function IsTDPR() {
+        local app_name = string();
+        Version.GetAppName(1, app_name);
+        print("app_name: '"+app_name+"'");
+        return ((""+app_name)=="Thief: The Dark Project Remastered");
+    }
+
     // Manages the decals on maus_thiefscroll, hiding some on water stim
     function OnSim() {
+        // HACK: use a different .str for TDPR.
+        if (IsTDPR() && message().starting) {
+            print("HACK: TDPR workaround for maus_thiefscroll.");
+            SetProperty("Book", "maus_thiefscroll_tdpr0");
+            return;
+        }
+        print("HACK: TDPR workaround for maus_thiefscroll is disabled.");
+
         if (! Quest.Exists("book_decals_hidden0")) {
             // Hide decal group 0, and show all others.
             local hidden0 = 1;
@@ -468,6 +483,13 @@ class BloodyInstructions extends SqRootScript
     }
 
     function OnWaterStimStimulus() {
+        // HACK: use a different .str for TDPR.
+        if (IsTDPR()) {
+            print("HACK: TDPR workaround for maus_thiefscroll.");
+            SetProperty("Book", "maus_thiefscroll_tdpr1");
+            return;
+        }
+
         local hidden0 = Quest.Get("book_decals_hidden0");
         // Hide decal group 1, and show decal group 0
         hidden0 = ((hidden0 & ~3) | 2);

@@ -1,0 +1,180 @@
+<rml>
+
+    <head>
+        <link type="text/template" href="tpl_menu.rml" />
+        <link type="text/rcss" href="rcss/loading.rcss" />
+        <script>
+            function on_joystick(ev, doc)
+                local ele = doc:QuerySelector("objectives")
+                ele.scroll_top = ele.scroll_top + ev.parameters.r_y * 4.0
+            end
+
+            function refresh_stats()
+                thief.clear_stats()
+                thief.push_stat("DrSTime") -- stat_0
+                thief.push_stat("TOTAL_LOOT") -- stat_1
+                thief.push_stat("DrSLootTotal") -- stat_2
+                thief.push_stat("DrSPocketOK") -- stat_3
+                thief.push_stat("DrSPocketCnt") -- stat_4
+                thief.push_stat("DrSLockPick") -- stat_5
+                thief.push_stat("DrSBackStabs") -- stat_6
+                thief.push_stat("DrSKNockout") -- stat_7
+                thief.push_stat("DrSAerials") -- stat_8
+                thief.push_stat("DrSDmgDealt") -- stat_9
+                thief.push_stat("DrSDmgTaken") -- stat_10
+                thief.push_stat("DrSHealing") -- stat_11
+                thief.push_stat("DrSInnocent") -- stat_12
+                thief.push_stat("DrSKills") -- stat_13
+                thief.push_stat("DrSBodyFound") -- stat_14
+                thief.push_stat("DrSCmTime") -- stat_15
+                thief.push_stat("DrSCmLoot") -- stat_16
+                thief.push_stat("DrSCmDmgDeal") -- stat_17
+                thief.push_stat("DrSCmDmgTake") -- stat_18
+                thief.push_stat("DrAchDetected") -- stat_19
+                thief.push_stat("SecretsFound") -- stat_20
+                thief.push_stat("SecretsCount") -- stat_21
+                thief.refresh_stats()
+            end
+        </script>
+    </head>
+    <body template="menu"
+          shock2-ambient="default"
+          onload="refresh_stats()"
+          onshow="gscript.autofocus(document)"
+          onkex-joystick="on_joystick(event, document)">
+        <kex_movie src="/menu/movies/menu_bg_3A.webm" looping="1" />
+        <menu_container data-model="thief_goals">
+            <loading_window class="post">
+                <loading_title><span>{{ title }}</span></loading_title>
+                <loading_diff>
+                    $difficultyColon
+                    <span data-if="difficulty == 0">$normal</span>
+                    <span data-if="difficulty == 1">$hard</span>
+                    <span data-if="difficulty == 2">$expert</span>
+                </loading_diff>
+                <objectives>
+                    <stat_header>$stats:missionStats</stat_header>
+                    <stat_table>
+                        <tbody>
+                            <tr>
+                                <td>$stats:completeTime</td>
+                                <td>{{ stats[0].value | sim_time }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:detected</td>
+                                <td data-if="!stats[19].value">$no</td>
+                                <td data-if="stats[19].value">$yes</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:totalLoot</td>
+                                <td>{{ stats[1].value }} / {{ stats[2].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:pickPocket</td>
+                                <td>{{ stats[3].value }} / {{ stats[4].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:lockPick</td>
+                                <td>{{ stats[5].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:backstabs</td>
+                                <td>{{ stats[6].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:knockouts</td>
+                                <td>{{ stats[7].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:aerials</td>
+                                <td>{{ stats[8].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:damageDealt</td>
+                                <td>{{ stats[9].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:damageTaken</td>
+                                <td>{{ stats[10].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:healingTaken</td>
+                                <td>{{ stats[11].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:kills</td>
+                                <td>{{ stats[13].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:innocentKills</td>
+                                <td>{{ stats[12].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:bodiesDiscovered</td>
+                                <td>{{ stats[14].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>Secrets found</td>
+                                <td>{{ stats[20].value }} / {{ stats[21].value }}</td>
+                            </tr>
+                        </tbody>
+                    </stat_table>
+<!-- Don't need campaign stats
+                    <stat_header>$stats:campStats</stat_header>
+                    <stat_table>
+                        <tbody>
+                            <tr>
+                                <td>$stats:campaignTime</td>
+                                <td>{{ stats[15].value | sim_time }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:campaignLoot</td>
+                                <td>{{ stats[16].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:campaignDamageDealt</td>
+                                <td>{{ stats[17].value }}</td>
+                            </tr>
+                            <tr>
+                                <td>$stats:campaignDamageTaken</td>
+                                <td>{{ stats[18].value }}</td>
+                            </tr>
+                        </tbody>
+                    </stat_table>
+-->
+                </objectives>
+                <loading_buttons>
+                    <loading_button class="l" data-if="!complete" onclick="kex.push_menu('load_game.rml')">
+                        <span>$post:loadGame</span>
+                    </loading_button>
+                    <loading_button class="l" data-if="complete" onclick="kex.push_menu('save_game.rml')">
+                        <span>$post:saveGame</span>
+                    </loading_button>
+                    <loading_button class="m" onclick="kex.swap_menu('post_debrief.rml')">
+                        <span>$post:objectives</span>
+                    </loading_button>
+                    <loading_button class="r" onclick="kex.pop_menu();thief.continue()">
+                        <span data-if="!complete">$post:restart</span>
+                        <span data-if="complete">$post:continue</span>
+                    </loading_button>
+                </loading_buttons>
+            </loading_window>
+        </menu_container>
+        <menu_actions>
+            <menu_action class="remains_right" kex-goback onclick="kex.open_dialog('dialog_end.rml')">
+                <kex_cicon value="kscan_escape"/>
+                <kex_cicon value="ijsb_cancel"/>
+                $endGame
+            </menu_action>
+            <menu_action class="only_gamepad">
+                <kex_cicon value="ijsb_rstick_vert"/>
+                $scroll
+            </menu_action>
+            <menu_action>
+                <kex_cicon value="kscan_return"/>
+                <kex_cicon value="ijsb_confirm"/>
+                $select
+            </menu_action>
+        </menu_actions>
+    </body>
+</rml>
